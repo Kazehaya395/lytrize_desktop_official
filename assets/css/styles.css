@@ -565,7 +565,7 @@ a:hover {
 }
 
 /* ==========================================================================
-   KDE Plasma Breeze Window Frame (Used Everywhere — Never macOS)
+   KDE Plasma Breeze Window Frame (Used Everywhere)
    ========================================================================== */
 .kde-window {
   background: var(--surface);

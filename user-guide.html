@@ -37,7 +37,7 @@
           <li><a href="#workspaces">2. Five Workspaces</a></li>
           <li><a href="#data-studio">3. Data Studio &amp; Cleaner</a></li>
           <li><a href="#formulas-metrics">4. Formulas &amp; Metrics</a></li>
-          <li><a href="#visual-lab">5. Visual Lab (18 Charts)</a></li>
+          <li><a href="#visual-lab">5. Visual Lab (19 Visuals)</a></li>
           <li><a href="#board-canvas">6. Board Canvas &amp; Export</a></li>
           <li><a href="#video-tutorials">7. Video Tutorials</a></li>
           <li><a href="#faq">8. Beginner-to-Advanced FAQ</a></li>
@@ -51,7 +51,7 @@
           <h2>1. Getting Started &amp; Installation</h2>
           <p>Install Lytrize using the <a href="downloads.html">Downloads page</a> for Windows (<code>Lytrize-Setup-2.0.0.exe</code>) or Linux (<code>.deb</code> / <code>.rpm</code>), or launch directly from source with Python 3.11+:</p>
           <pre class="code-block"><code>python -m venv .venv
-# Windows: .venv\Scripts\activate | Linux/macOS: source .venv/bin/activate
+# Windows: .venv\Scripts\activate | Linux: source .venv/bin/activate
 pip install -r requirements.txt
 python desktop/main.py</code></pre>
           <div class="callout">
@@ -68,8 +68,8 @@ python desktop/main.py</code></pre>
               </thead>
               <tbody>
                 <tr><td><strong>1. Lytrize Hub</strong></td><td>Browse up to 200 recent sessions, view workspace stats, resume drafts, and rename/delete sessions safely by unique ID.</td></tr>
-                <tr><td><strong>2. Data Studio</strong></td><td>Import local files (CSV, TSV, Parquet, Excel), read-only SQLite/SQL databases, or cloud files (Google Drive, OneDrive/SharePoint); model relationships; clean data; and write formulas/metrics.</td></tr>
-                <tr><td><strong>3. Visual Lab</strong></td><td>Build and customize 18 chart &amp; statistical analyses with live previews, 33 curated color palettes, and dynamic per-field tooltip labels.</td></tr>
+                <tr><td><strong>2. Data Studio</strong></td><td>Import local files (CSV, TSV, Parquet, Excel), read-only SQLite/SQL databases, or cloud files (Google Drive, OneDrive/SharePoint); model relationships; build Power BI&ndash;style Derived / Calculated Tables; clean data; and write formulas/metrics.</td></tr>
+                <tr><td><strong>3. Visual Lab</strong></td><td>Build and customize 19 chart, table, and statistical analyses (including Data Table &amp; Pivot Table) with live previews, 33 curated color palettes, and dynamic per-field tooltip labels.</td></tr>
                 <tr><td><strong>4. Board Canvas</strong></td><td>Assemble multi-page dashboards with 6-zone resizable page tabs, KPI sparklines, story cards, slicers, cross-filtering, and HTML/PDF/PNG export.</td></tr>
                 <tr><td><strong>5. Vault &amp; Sync</strong></td><td>Export/restore portable Session Packages, refresh a saved dashboard with a newer dataset while replaying Applied Steps, and inspect local storage.</td></tr>
               </tbody>
@@ -95,6 +95,8 @@ python desktop/main.py</code></pre>
               </tbody>
             </table>
           </div>
+          <h3>Derived / Calculated Tables (<code>New Table</code> / <code>Edit Definition</code>)</h3>
+          <p>Create new in-model tables directly from existing loaded tables across <strong>7 modes</strong>: <strong>Summarize / Group By</strong> (with conditional aggregations <code>count_if</code>, <code>pct_if</code>, <code>sum_if</code>, <code>avg_if</code> and 10 table-wide macros such as <code>MIN_MAX_SCALE</code>, <code>PCT_OF_TOTAL</code>, and <code>RANK</code>), <strong>Distinct / Dimension</strong>, <strong>Filter &amp; Select</strong>, <strong>Join / Merge</strong>, <strong>Union / Append</strong>, <strong>Calendar / Date Table</strong>, and read-only <strong>DuckDB SQL</strong>. Filter rows include a searchable <strong>Pick&hellip;</strong> unique-values checklist, optional <code>N:1</code> auto-linking, and automatic topological refresh when upstream data updates.</p>
           <p>Every action is logged in <strong>Applied Steps</strong> with bounded Undo/Redo (up to 5 steps / 256 MiB) and automatic rollback if deleting a step breaks a downstream dependency.</p>
         </section>
 
@@ -109,8 +111,8 @@ DIVIDE(Revenue - Cost, Revenue, 0)
 // Cross-table lookup across active relationships
 RELATED(Customers.Region)
 
-// Conditional bucketing
-IFS(Revenue >= 10000, "Enterprise", Revenue >= 2000, "Mid-Market", TRUE, "SMB")</code></pre>
+// Conditional bucketing (42 whitelisted functions + [Column Name] syntax)
+IF(Revenue >= 10000, "Enterprise", IF(Revenue >= 2000, "Mid-Market", "SMB"))</code></pre>
 
           <h3>Semantic Metric Examples (<code>Data Studio &rarr; Metrics</code>)</h3>
           <pre class="code-block"><code>// Reusable ratio measure
@@ -126,8 +128,8 @@ DIVIDE(SUM(Sales.Revenue) - PREV_YEAR(SUM(Sales.Revenue), Calendar.Date), PREV_Y
         </section>
 
         <section id="visual-lab">
-          <h2>5. Visual Lab: 18 Analysis Types, 33 Palettes &amp; Dynamic Tooltips</h2>
-          <p>Visual Lab supports Descriptive Summary, Statistical Tests (t-test, ANOVA, Chi-Square, Mann-Whitney, Kruskal-Wallis), Distribution, Correlation, Categorical Bar (with dual-axis overlay &amp; Top-N), Pie &amp; Donut, Time Series, Line &amp; Area, Scatter, Matrix Heatmap, Pivot Table, Map Plot (Choropleth, GeoJSON, Point, Heatmap, 3D Extruded, 3D Globe), Nightingale Rose, Sankey, Sunburst, Treemap, Waterfall, and Funnel.</p>
+          <h2>5. Visual Lab: 19 Analysis Types, 33 Palettes &amp; Dynamic Tooltips</h2>
+          <p>Visual Lab supports Descriptive Summary, Statistical Tests (t-test, ANOVA, Chi-Square, Mann-Whitney, Kruskal-Wallis), Distribution, Correlation, Categorical Bar (with dual-axis overlay &amp; Top-N), Pie &amp; Donut, Time Series, Line &amp; Area, Scatter, Matrix Heatmap, Pivot Table, Data Table (flat multi-column scorecard with text/numeric/badge columns), Map Plot (Choropleth, GeoJSON, Point, Heatmap, 3D Extruded, 3D Globe), Nightingale Rose, Sankey, Sunburst, Treemap, Waterfall, and Funnel.</p>
           <p>Under <strong>Typography Options</strong>, <strong>Tooltip text</strong> dynamically generates one input box per field on your chart (e.g., <code>Dimension</code>, <code>Metric 1</code>, <code>Metric 2</code>) and strips <code>TableName.</code> prefixes automatically by default.</p>
         </section>
 

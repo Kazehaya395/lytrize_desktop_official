@@ -51,13 +51,13 @@
           <pre class="code-block"><code>┌─────────────────────────────────────────────────────────────────────────┐
 │ desktop/ (PySide6 UI, QWebEngineView, QThread Workers, SessionBridge)   │
 │  ├─ pages/        Home, Data Studio, Visual Lab, Board Canvas, Vault    │
-│  ├─ widgets/      ChartCard, EChartsView, ReportExporter (PDF/PNG)      │
+│  ├─ widgets/      ChartCard, NewTableDialog, PageTabBar, ReportExporter │
 │  └─ session_bridge.py  Qt Signals + State + SQLite Draft Auto-Save      │
 ├─────────────────────────────────────────────────────────────────────────┤
 │ backend/services/ (Core Engines — Zero Qt Dependency)                   │
 │  ├─ polars_engine.py, data_engine.py (DuckDB), data_source.py (SQL/FS)  │
-│  ├─ relationship_model.py, semantic_model.py, metric_engine.py          │
-│  ├─ expression_engine.py, transform_service.py, pipeline_service.py     │
+│  ├─ relationship_model.py, derived_table_service.py, semantic_model.py  │
+│  ├─ metric_engine.py, expression_engine.py, polars_map_chart_service.py │
 │  ├─ filter_service.py, slicer_service.py, chart_display.py              │
 │  ├─ export_service.py, session_bundle.py, session_refresh_service.py    │
 │  └─ cloud_connectors/ (Google Drive, OneDrive/SharePoint, DPAPI Store)  │
@@ -89,7 +89,7 @@
           <h2>3. Local Development Environment</h2>
           <p><strong>Prerequisites:</strong> Python <strong>3.11+</strong> and Node.js <strong>18+</strong> (used for JS syntax checks and headless <code>lytrize_live_filter.js</code> / <code>lytrize_adapter.js</code> tests).</p>
           <pre class="code-block"><code>python -m venv .venv
-# Windows: .venv\Scripts\activate | Linux/macOS: source .venv/bin/activate
+# Windows: .venv\Scripts\activate | Linux: source .venv/bin/activate
 pip install -r requirements.txt
 python desktop/main.py</code></pre>
           <h3>Environment Variables</h3>
@@ -129,7 +129,7 @@ node --check backend/assets/echarts/lytrize_adapter.js
 node --check backend/assets/echarts/lytrize_map_gl.js
 node --check backend/assets/echarts/lytrize_map_3d.js
 
-# 3. Full headless unit, SQLite, AST, real-dataset &amp; Node.js contract suite (105 tests)
+# 3. Full headless unit, SQLite, AST, real-dataset &amp; Node.js contract suite (124 tests)
 python3 -m unittest discover -s tests -v</code></pre>
         </section>
 
